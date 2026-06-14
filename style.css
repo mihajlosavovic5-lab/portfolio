@@ -488,6 +488,7 @@ button {
     color: #459ae9;
     font-size: 15px;
     opacity: 0;
+    pointer-events: none;
     transition: all 0.3s ease;
     z-index: 999;
     padding: 0;
@@ -495,6 +496,7 @@ button {
 
 #back-to-top.vidljivo {
     opacity: 1;
+    pointer-events: auto;
 }
 
 #back-to-top:hover {
