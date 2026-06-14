@@ -249,7 +249,7 @@
             hello: 'Hello!',
             ime: "I'm Mihajlo Savović",
             typewriter: 'Web developer from Serbia',
-            bio: "I'm a 20-year-old frontend developer from Serbia, currently studying at the Faculty of Information Technology at CTU in Prague. I graduated from an IT high school and have been building websites for the past 3 years.<br><br>I focus on frontend because I love turning ideas into clean, interactive experiences — things that look good and feel smooth to use.<br><br>I'm open to freelance work and collaborations. If you have a project in mind, feel free to reach out.",
+            bio: "I'm a 20-year-old frontend developer from Serbia, currently studying at the Faculty of Information Technology at CTU in Prague. I graduated from an IT high school and have been building websites for the past 3 years. I speak Serbian, English, and Czech.<br><br>I focus on frontend because I love turning ideas into clean, interactive experiences — things that look good and feel smooth to use.<br><br>I'm open to freelance work and collaborations. If you have a project in mind, feel free to reach out.",
             contact_btn: 'Contact me',
             projects_title: 'My Projects',
             projects_sub: "Projects I've worked on",
@@ -278,7 +278,7 @@
             ime: 'Ja sam Mihajlo Savović',
             typewriter: 'Web developer iz Srbije',
 
-            bio: 'Imam 20 godina i frontend developer sam iz Srbije, trenutno studiram na Fakultetu informacionih tehnologija ČVUT u Pragu. Završio sam IT srednju školu i pravim sajtove već 3 godine.<br><br>Fokusiran sam na frontend jer volim da pretvorim ideje u čista, interaktivna iskustva — stvari koje izgledaju dobro i lepo se koriste.<br><br>Otvoren sam za freelance rad i saradnje. Ako imaš projekat na umu, slobodno se javi.',
+            bio: 'Imam 20 godina i frontend developer sam iz Srbije, trenutno studiram na Fakultetu informacionih tehnologija ČVUT u Pragu. Završio sam IT srednju školu i pravim sajtove već 3 godine. Govorim srpski, engleski i češki.<br><br>Fokusiran sam na frontend jer volim da pretvorim ideje u čista, interaktivna iskustva — stvari koje izgledaju dobro i lepo se koriste.<br><br>Otvoren sam za freelance rad i saradnje. Ako imaš projekat na umu, slobodno se javi.',
             contact_btn: 'Kontaktiraj me',
             projects_title: 'Moji projekti',
             projects_sub: 'Projekti na kojima sam radio',
@@ -298,56 +298,120 @@
             send_btn: 'Pošalji poruku',
             footer: '© 2026 Mihajlo Savović. Sva prava zadržana.',
             toast: '✅ Poruka poslata!',
+        },
+        cs: {
+            nav_about: 'O mně',
+            nav_projects: 'Projekty',
+            nav_contact: 'Kontakt',
+            hello: 'Ahoj!',
+            ime: 'Jsem Mihajlo Savović',
+            typewriter: 'Web developer ze Srbska',
+            bio: 'Je mi 20 let a jsem frontend developer ze Srbska, momentálně studuji na Fakultě informačních technologií ČVUT v Praze. Vystudoval jsem IT střední školu a tvořím webové stránky již 3 roky. Mluvím srbsky, anglicky a česky.<br><br>Zaměřuji se na frontend, protože mám rád kreativní stránku programování — přetvářet nápady v čistá, interaktivní prostředí, která vypadají dobře a příjemně se používají.<br><br>Jsem otevřen freelance práci a spolupráci. Pokud máte projekt na mysli, neváhejte se ozvat.',
+            contact_btn: 'Kontaktujte mě',
+            projects_title: 'Moje projekty',
+            projects_sub: 'Projekty, na kterých jsem pracoval',
+            counter_projects: 'Projektů',
+            counter_years: 'Let učení',
+            counter_hours: 'Hodin kódování',
+            card_title: 'Portfolio web',
+            card_desc: 'Osobní portfolio stránka vytvořená od nuly. Responzivní design, animace, interaktivita v JavaScriptu.',
+            view_project: 'Zobrazit projekt',
+            contact_title: 'Kontakt',
+            contact_info: 'Informace',
+            lokacija: '📍 Srbsko',
+            call_me: 'Zavolat mi',
+            label_name: 'Vaše jméno',
+            label_email: 'Váš email',
+            label_msg: 'Vaše zpráva',
+            send_btn: 'Odeslat zprávu',
+            footer: '© 2026 Mihajlo Savović. Všechna práva vyhrazena.',
+            toast: '✅ Zpráva odeslána!',
         }
     };
 
+    const langData = {
+        en: { flag: 'https://flagcdn.com/w40/gb.png', label: 'EN' },
+        sr: { flag: 'https://flagcdn.com/w40/rs.png', label: 'SR' },
+        cs: { flag: 'https://flagcdn.com/w40/cz.png', label: 'CS' },
+    };
+
     let currentLang = 'en';
-    const langToggle = document.getElementById('lang-toggle');
+
+    function updateDropdowns() {
+        ['', '-desktop'].forEach(suffix => {
+            const flag = document.getElementById('lang-flag' + suffix);
+            const options = document.getElementById('lang-options' + suffix);
+            if (!flag || !options) return;
+            flag.src = langData[currentLang].flag;
+            flag.alt = langData[currentLang].label;
+            options.innerHTML = '';
+            Object.keys(langData).forEach(lang => {
+                if (lang === currentLang) return;
+                const btn = document.createElement('button');
+                btn.className = 'lang-option-btn';
+                btn.innerHTML = `<img src="${langData[lang].flag}" alt="${langData[lang].label}" style="width:24px;height:auto;"><span>${langData[lang].label}</span>`;
+                btn.addEventListener('click', () => {
+                    promeniJezik(lang);
+                    closeDropdowns();
+                });
+                options.appendChild(btn);
+            });
+        });
+    }
+
+    function closeDropdowns() {
+        document.getElementById('lang-dropdown').classList.remove('open');
+        const dd = document.getElementById('lang-dropdown-desktop');
+        if (dd) dd.classList.remove('open');
+    }
 
     function applyLang(lang) {
         const t = translations[lang];
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            if (t[key] !== undefined) {
-                el.innerHTML = t[key];
-            }
+            if (t[key] !== undefined) el.innerHTML = t[key];
         });
-        const flag = document.getElementById('lang-flag');
-        const flagDesktop = document.getElementById('lang-flag-desktop');
-        if (lang === 'sr') {
-            flag.src = 'https://flagcdn.com/w40/gb.png';
-            flag.alt = 'EN';
-            flagDesktop.src = 'https://flagcdn.com/w40/gb.png';
-            flagDesktop.alt = 'EN';
-        } else {
-            flag.src = 'https://flagcdn.com/w40/rs.png';
-            flag.alt = 'SR';
-            flagDesktop.src = 'https://flagcdn.com/w40/rs.png';
-            flagDesktop.alt = 'SR';
-        }
         tekst = t.typewriter;
         startTypewriter();
+        updateDropdowns();
     }
 
-    function promeniJezik() {
+    function promeniJezik(targetLang) {
         const preloader = document.getElementById('preloader');
         preloader.style.display = 'flex';
         preloader.style.opacity = '1';
         setTimeout(() => {
-            currentLang = currentLang === 'en' ? 'sr' : 'en';
+            currentLang = targetLang;
             applyLang(currentLang);
             preloader.style.opacity = '0';
             setTimeout(() => preloader.style.display = 'none', 500);
         }, 150);
     }
 
-    langToggle.addEventListener('click', promeniJezik);
-    document.getElementById('lang-toggle-desktop').addEventListener('click', promeniJezik);
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+        document.getElementById('lang-dropdown').classList.toggle('open');
+        const dd = document.getElementById('lang-dropdown-desktop');
+        if (dd) dd.classList.remove('open');
+    });
+
+    document.getElementById('lang-toggle-desktop').addEventListener('click', () => {
+        document.getElementById('lang-dropdown-desktop').classList.toggle('open');
+        document.getElementById('lang-dropdown').classList.remove('open');
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('#lang-dropdown') && !e.target.closest('#lang-dropdown-desktop')) {
+            closeDropdowns();
+        }
+    });
 
     scrollEl.addEventListener('scroll', function () {
-        if (scrollEl.scrollTop > 10) langToggle.classList.add('skriven');
-        else langToggle.classList.remove('skriven');
+        const dropdown = document.getElementById('lang-dropdown');
+        if (scrollEl.scrollTop > 10) dropdown.classList.add('skriven');
+        else dropdown.classList.remove('skriven');
     }, { passive: true });
+
+    updateDropdowns();
 
     document.getElementById('kontakt-dugme').addEventListener('click', function () {
         const el = document.getElementById('kontakt');

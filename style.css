@@ -829,28 +829,39 @@ button {
     pointer-events: none;
 }
 
-#lang-toggle {
+#lang-dropdown {
     display: none;
     position: fixed;
-    top: 55px;
+    top: 50px;
     right: 20px;
     z-index: 10000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+#lang-dropdown.skriven {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#lang-toggle {
     background: transparent;
     border: none;
     color: white;
-    font-size: 20px;
-    padding: 6px 12px;
+    padding: 6px 8px;
     cursor: pointer;
-    opacity: 1;
-    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
     margin-top: 0;
     letter-spacing: 0;
     line-height: 1;
 }
 
-#lang-toggle.skriven {
-    opacity: 0;
-    pointer-events: none;
+#lang-dropdown-desktop {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
 #lang-toggle-desktop {
@@ -861,13 +872,76 @@ button {
     margin-top: 0;
     display: flex;
     align-items: center;
+    gap: 4px;
+}
+
+.lang-arrow {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    transition: transform 0.2s ease;
+    line-height: 1;
+}
+
+#lang-dropdown.open .lang-arrow,
+#lang-dropdown-desktop.open .lang-arrow {
+    transform: rotate(180deg);
+}
+
+.lang-options {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+    background: rgba(16, 16, 40, 0.97);
+    border: 1px solid rgba(69, 154, 233, 0.4);
+    border-radius: 8px;
+    padding: 6px;
+}
+
+#lang-dropdown.open .lang-options,
+#lang-dropdown-desktop.open .lang-options {
+    display: flex;
+}
+
+#lang-dropdown-desktop .lang-options {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 80px;
+    margin-top: 6px;
+    z-index: 1000;
+}
+
+.lang-option-btn {
+    background: transparent;
+    border: none;
+    padding: 5px 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 5px;
+    transition: background 0.2s ease;
+    margin-top: 0;
+    letter-spacing: 0;
+    color: white;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+@media (hover: hover) {
+    .lang-option-btn:hover {
+        background: rgba(69, 154, 233, 0.2);
+        transform: none;
+        box-shadow: none;
+    }
 }
 
 @media (max-width: 768px) {
-    #lang-toggle-desktop {
+    #lang-dropdown-desktop {
         display: none;
     }
-    #lang-toggle {
+    #lang-dropdown {
         display: block;
     }
 }

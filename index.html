@@ -41,7 +41,13 @@
     </div>
 
     <button id="hamburger">&#9776;</button>
-    <button id="lang-toggle"><img id="lang-flag" src="https://flagcdn.com/w40/rs.png" alt="SR" style="width:32px;height:auto;vertical-align:middle;"></button>
+    <div id="lang-dropdown">
+        <button id="lang-toggle">
+            <img id="lang-flag" src="https://flagcdn.com/w40/rs.png" alt="SR" style="width:28px;height:auto;vertical-align:middle;">
+            <span class="lang-arrow">▾</span>
+        </button>
+        <div id="lang-options" class="lang-options"></div>
+    </div>
     <div id="menu-overlay"></div>
     <div id="toast" data-i18n="toast">✅ Message sent!</div>
     <button id="back-to-top">↑</button>
@@ -53,7 +59,13 @@
             <a href="#o-meni" class="aktivna" data-i18n="nav_about">About me</a>
             <a href="#projekti" data-i18n="nav_projects">Projects</a>
             <a href="#kontakt" data-i18n="nav_contact">Contact</a>
-            <button id="lang-toggle-desktop"><img id="lang-flag-desktop" src="https://flagcdn.com/w40/rs.png" alt="SR" style="width:32px;height:auto;vertical-align:middle;"></button>
+            <div id="lang-dropdown-desktop">
+                <button id="lang-toggle-desktop">
+                    <img id="lang-flag-desktop" src="https://flagcdn.com/w40/rs.png" alt="SR" style="width:28px;height:auto;vertical-align:middle;">
+                    <span class="lang-arrow">▾</span>
+                </button>
+                <div id="lang-options-desktop" class="lang-options"></div>
+            </div>
         </nav>
 
         <section id="o-meni">
