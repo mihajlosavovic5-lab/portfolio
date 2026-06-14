@@ -123,7 +123,10 @@
 
     const backToTop = document.getElementById('back-to-top');
 
+    let scrollingToTop = false;
+
     scrollEl.addEventListener('scroll', function () {
+        if (scrollingToTop) return;
         if (scrollEl.scrollTop > 120) {
             backToTop.classList.add('vidljivo');
         } else {
@@ -132,8 +135,10 @@
     });
 
     backToTop.addEventListener('click', function () {
+        scrollingToTop = true;
+        backToTop.classList.remove('vidljivo');
         scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(() => backToTop.classList.remove('vidljivo'), 300);
+        setTimeout(() => { scrollingToTop = false; }, 1000);
     });
 
     function pokreniCountere() {
