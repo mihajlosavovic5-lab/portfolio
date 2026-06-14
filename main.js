@@ -132,6 +132,7 @@
     });
 
     backToTop.addEventListener('click', function () {
+        backToTop.classList.remove('vidljivo');
         scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
