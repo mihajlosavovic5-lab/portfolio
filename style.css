@@ -499,9 +499,11 @@ button {
     pointer-events: auto;
 }
 
-#back-to-top:hover {
-    opacity: 1;
-    background-color: transparent;
+@media (hover: hover) {
+    #back-to-top:hover {
+        opacity: 1;
+        background-color: transparent;
+    }
 }
 
 @keyframes shake {
