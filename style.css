@@ -824,6 +824,11 @@ button {
     pointer-events: none;
 }
 
+#hamburger.menu-open {
+    opacity: 0;
+    pointer-events: none;
+}
+
 #lang-toggle {
     display: none;
     position: fixed;

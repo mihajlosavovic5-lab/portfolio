@@ -219,6 +219,7 @@
     function zatvoriMeni() {
         document.querySelector('nav').classList.remove('open');
         document.getElementById('menu-overlay').classList.remove('active');
+        hamburger.classList.remove('menu-open');
         hamburger.innerHTML = '&#9776;';
     }
 
@@ -228,12 +229,17 @@
             zatvoriMeni();
         } else {
             nav.classList.add('open');
+            hamburger.classList.add('menu-open');
             document.getElementById('menu-overlay').classList.add('active');
             this.innerHTML = '&#10005;';
         }
     });
 
     document.getElementById('menu-overlay').addEventListener('click', zatvoriMeni);
+
+    document.querySelector('nav').addEventListener('click', function (e) {
+        if (e.target === this) zatvoriMeni();
+    });
 
     const translations = {
         en: {
