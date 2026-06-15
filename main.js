@@ -466,7 +466,8 @@
     }
 
     document.getElementById('ai-chat-input').addEventListener('focus', activateFocus);
-    document.getElementById('ai-chat-input').addEventListener('blur', () => {
+    document.getElementById('ai-chat-input').addEventListener('blur', (e) => {
+        if (e.relatedTarget === document.getElementById('ai-chat-send')) return;
         if (!focusOverlay.matches(':hover')) deactivateFocus();
     });
 
@@ -522,5 +523,6 @@
         }
     }
 
+    aiSend.addEventListener('mousedown', (e) => e.preventDefault());
     aiSend.addEventListener('click', sendMessage);
     aiInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
