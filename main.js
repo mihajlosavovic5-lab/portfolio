@@ -249,7 +249,7 @@
             hello: 'Hello!',
             ime: "I'm Mihajlo Savović",
             typewriter: 'Web developer from Serbia',
-            bio: "I'm a 20-year-old frontend developer from Serbia, currently studying at the Faculty of Information Technology at CTU in Prague. I graduated from an IT high school and have been building websites for the past 3 years. I speak Serbian, English, and Czech.<br><br>I focus on frontend because I love turning ideas into clean, interactive experiences — things that look good and feel smooth to use.<br><br>I'm open to freelance work and collaborations. If you have a project in mind, feel free to reach out.",
+            bio: "Frontend developer based in Prague.<br>Ask me anything above — AI will answer instead of me.",
             contact_btn: 'Contact me',
             projects_title: 'My Projects',
             projects_sub: "Projects I've worked on",
@@ -268,6 +268,7 @@
             label_msg: 'Your message',
             send_btn: 'Send message',
             footer: '© 2026 Mihajlo Savović. All rights reserved.',
+            ai_placeholder: 'What would you like to know?',
             toast: '✅ Message sent!',
         },
         sr: {
@@ -278,7 +279,7 @@
             ime: 'Ja sam Mihajlo Savović',
             typewriter: 'Web developer iz Srbije',
 
-            bio: 'Imam 20 godina i frontend developer sam iz Srbije, trenutno studiram na Fakultetu informacionih tehnologija ČVUT u Pragu. Završio sam IT srednju školu i pravim sajtove već 3 godine. Govorim srpski, engleski i češki.<br><br>Fokusiran sam na frontend jer volim da pretvorim ideje u čista, interaktivna iskustva — stvari koje izgledaju dobro i lepo se koriste.<br><br>Otvoren sam za freelance rad i saradnje. Ako imaš projekat na umu, slobodno se javi.',
+            bio: 'Frontend developer u Pragu.<br>Pitaj bilo šta gore — AI će odgovoriti umesto mene.',
             contact_btn: 'Kontaktiraj me',
             projects_title: 'Moji projekti',
             projects_sub: 'Projekti na kojima sam radio',
@@ -297,6 +298,7 @@
             label_msg: 'Vaša poruka',
             send_btn: 'Pošalji poruku',
             footer: '© 2026 Mihajlo Savović. Sva prava zadržana.',
+            ai_placeholder: 'Šta biste želeli da znate?',
             toast: '✅ Poruka poslata!',
         },
         cs: {
@@ -306,7 +308,7 @@
             hello: 'Ahoj!',
             ime: 'Jsem Mihajlo Savović',
             typewriter: 'Web developer ze Srbska',
-            bio: 'Je mi 20 let a jsem frontend developer ze Srbska, momentálně studuji na Fakultě informačních technologií ČVUT v Praze. Vystudoval jsem IT střední školu a tvořím webové stránky již 3 roky. Mluvím srbsky, anglicky a česky.<br><br>Zaměřuji se na frontend, protože mám rád kreativní stránku programování — přetvářet nápady v čistá, interaktivní prostředí, která vypadají dobře a příjemně se používají.<br><br>Jsem otevřen freelance práci a spolupráci. Pokud máte projekt na mysli, neváhejte se ozvat.',
+            bio: 'Frontend developer v Praze.<br>Zeptejte se na cokoli výše — AI odpoví místo mě.',
             contact_btn: 'Kontaktujte mě',
             projects_title: 'Moje projekty',
             projects_sub: 'Projekty, na kterých jsem pracoval',
@@ -325,6 +327,7 @@
             label_msg: 'Vaše zpráva',
             send_btn: 'Odeslat zprávu',
             footer: '© 2026 Mihajlo Savović. Všechna práva vyhrazena.',
+            ai_placeholder: 'Co byste chtěli vědět?',
             toast: '✅ Zpráva odeslána!',
         }
     };
@@ -374,6 +377,8 @@
         tekst = t.typewriter;
         startTypewriter();
         updateDropdowns();
+        const aiInput = document.getElementById('ai-chat-input');
+        if (aiInput) aiInput.placeholder = t.ai_placeholder;
     }
 
     function promeniJezik(targetLang) {
@@ -413,10 +418,6 @@
 
     updateDropdowns();
 
-    document.getElementById('kontakt-dugme').addEventListener('click', function () {
-        const el = document.getElementById('kontakt');
-        scrollEl.scrollTo({ top: el.offsetTop - 20, behavior: 'smooth' });
-    });
 
     document.querySelectorAll('.socijalne a').forEach(ikona => {
         ikona.addEventListener('click', function () {
@@ -427,21 +428,29 @@
         });
     });
 
-    const aiToggle = document.getElementById('ai-chat-toggle');
-    const aiBox = document.getElementById('ai-chat-box');
-    const aiClose = document.getElementById('ai-chat-close');
-    const aiInput = document.getElementById('ai-chat-input');
-    const aiSend = document.getElementById('ai-chat-send');
-    const aiMessages = document.getElementById('ai-chat-messages');
+    const focusOverlay = document.getElementById('focus-overlay');
 
-    aiToggle.addEventListener('click', () => {
-        aiBox.classList.toggle('open');
-        if (aiBox.classList.contains('open') && aiMessages.children.length === 0) {
-            addBotMessage('Hi! Ask me anything about Mihajlo — his skills, experience, availability, or anything else.');
-        }
+    function activateFocus(el) {
+        focusOverlay.classList.add('active');
+        el.classList.add('focused');
+    }
+
+    function deactivateFocus() {
+        focusOverlay.classList.remove('active');
+        document.querySelectorAll('#ai-inline, .input-grupa').forEach(el => el.classList.remove('focused'));
+        document.activeElement.blur();
+    }
+
+    document.getElementById('ai-chat-input').addEventListener('focus', () => activateFocus(document.getElementById('ai-inline')));
+    document.getElementById('ai-chat-input').addEventListener('blur', () => {
+        if (!focusOverlay.matches(':hover')) deactivateFocus();
     });
 
-    aiClose.addEventListener('click', () => aiBox.classList.remove('open'));
+    focusOverlay.addEventListener('click', deactivateFocus);
+
+    const aiInput = document.getElementById('ai-chat-input');
+    const aiSend = document.getElementById('ai-chat-send');
+    const aiMessages = document.getElementById('ai-inline-messages');
 
     function addUserMessage(text) {
         const msg = document.createElement('div');
@@ -475,7 +484,7 @@
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text }),
+                body: JSON.stringify({ message: text, lang: currentLang }),
             });
             const data = await res.json();
             typing.remove();

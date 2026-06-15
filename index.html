@@ -49,6 +49,7 @@
         <div id="lang-options" class="lang-options"></div>
     </div>
     <div id="menu-overlay"></div>
+    <div id="focus-overlay"></div>
     <div id="toast" data-i18n="toast">✅ Message sent!</div>
     <button id="back-to-top">↑</button>
 
@@ -75,12 +76,15 @@
             <div class="o-meni-tekst">
                 <p class="pozdrav" data-i18n="hello">Hello!</p>
                 <h1 class="ime" data-i18n="ime">I'm Mihajlo Savović</h1>
-                <div class="socijalne">
-                    <a href="https://github.com/mihajlosavovic5-lab" target="_blank"><i class="fab fa-github"></i></a>
-                </div>
                 <p class="podnaslov web-dev"><span id="typewriter"></span></p>
-            <p class="o-meni-bio" data-i18n="bio">I'm a 20-year-old frontend developer from Serbia, currently studying at the Faculty of Information Technology at CTU in Prague. I graduated from an IT high school and have been building websites for the past 3 years.<br><br>I focus on frontend because I love turning ideas into clean, interactive experiences — things that look good and feel smooth to use.<br><br>I'm open to freelance work and collaborations. If you have a project in mind, feel free to reach out.</p>
-                <button id="kontakt-dugme" class="glavno-dugme" data-i18n="contact_btn">Contact me</button>
+                <div id="ai-inline">
+                    <div id="ai-inline-messages"></div>
+                    <div id="ai-inline-input-wrap">
+                        <input type="text" id="ai-chat-input" placeholder="What would you like to know?">
+                        <button id="ai-chat-send">→</button>
+                    </div>
+                </div>
+            <p class="o-meni-bio" data-i18n="bio">Frontend developer based in Prague.<br>Ask me anything above — AI will answer instead of me.</p>
             </div>
         </section>
 
@@ -151,21 +155,6 @@
             <p data-i18n="footer">© 2026 Mihajlo Savović. All rights reserved.</p>
         </footer>
         </div>
-    </div>
-
-    <div id="ai-chat">
-        <div id="ai-chat-box">
-            <div id="ai-chat-header">
-                <span>✦ Ask me anything</span>
-                <button id="ai-chat-close">✕</button>
-            </div>
-            <div id="ai-chat-messages"></div>
-            <div id="ai-chat-input-wrap">
-                <input type="text" id="ai-chat-input" placeholder="Ask about Mihajlo...">
-                <button id="ai-chat-send">→</button>
-            </div>
-        </div>
-        <button id="ai-chat-toggle">✦</button>
     </div>
 
     <script src="main.js"></script>

@@ -1,7 +1,12 @@
 export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).end();
 
-    const { message } = req.body;
+    const { message, lang } = req.body;
+    const langInstruction = lang === 'sr'
+        ? 'Always respond in Serbian (Latin script).'
+        : lang === 'cs'
+        ? 'Always respond in Czech.'
+        : 'Always respond in English.';
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
@@ -28,7 +33,7 @@ Key facts:
 - GitHub: github.com/mihajlosavovic5-lab
 
 If asked about something you don't know, say you're not sure but Mihajlo can be contacted at mihajlosavovic5@gmail.com.
-Always answer in the same language the user writes in.`
+${langInstruction}`
                 },
                 { role: 'user', content: message }
             ],
