@@ -443,7 +443,7 @@
         setTimeout(() => {
             focusOverlay.classList.remove('active');
             aiInline.classList.remove('centered', 'closing');
-        }, 250);
+        }, 60);
         document.activeElement.blur();
     }
 
