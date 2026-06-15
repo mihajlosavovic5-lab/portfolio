@@ -437,7 +437,10 @@
     aiInline.parentNode.insertBefore(aiPlaceholder, aiInline);
     aiPlaceholder.style.display = 'none';
 
+    const isMobile = () => window.innerWidth <= 768;
+
     function activateFocus() {
+        if (isMobile()) return;
         const h = aiInline.offsetHeight;
         const mt = parseInt(getComputedStyle(aiInline).marginTop) || 0;
         aiPlaceholder.style.height = (h + mt) + 'px';
@@ -447,6 +450,7 @@
     }
 
     function deactivateFocus() {
+        if (isMobile()) return;
         aiInline.style.transition = 'opacity 0.2s ease';
         aiInline.style.opacity = '0';
         focusOverlay.style.transition = 'opacity 0.2s ease';
