@@ -168,6 +168,7 @@
     let typewriterInterval = null;
 
     function startTypewriter() {
+        if (!typewriter) return;
         if (typewriterInterval) clearInterval(typewriterInterval);
         typewriter.textContent = '';
         i = 0;
