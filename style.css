@@ -145,6 +145,19 @@ nav a:nth-child(3) {
     position: relative;
 }
 
+#ai-inline-messages::-webkit-scrollbar {
+    width: 4px;
+}
+
+#ai-inline-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#ai-inline-messages::-webkit-scrollbar-thumb {
+    background: #459ae9;
+    border-radius: 4px;
+}
+
 #ai-inline-messages {
     display: flex;
     flex-direction: column;
