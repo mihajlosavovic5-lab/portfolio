@@ -131,7 +131,6 @@ nav a:nth-child(3) {
 #ai-inline {
     margin-top: 30px;
     width: 100%;
-    max-width: 460px;
     opacity: 0;
     transform: translateY(20px);
     animation: aiSlideIn 0.3s ease forwards;
@@ -304,12 +303,14 @@ footer {
 
 
 .o-meni-tekst {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
 }
 
 .o-meni-bio {
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
 }
 
 @keyframes fadeInPage {
