@@ -431,18 +431,23 @@
 
     const focusOverlay = document.getElementById('focus-overlay');
 
-    function activateFocus(el) {
+    const aiInline = document.getElementById('ai-inline');
+
+    function activateFocus() {
         focusOverlay.classList.add('active');
-        el.classList.add('focused');
+        aiInline.classList.add('centered');
     }
 
     function deactivateFocus() {
-        focusOverlay.classList.remove('active');
-        document.querySelectorAll('#ai-inline, .input-grupa').forEach(el => el.classList.remove('focused'));
+        aiInline.classList.add('closing');
+        setTimeout(() => {
+            focusOverlay.classList.remove('active');
+            aiInline.classList.remove('centered', 'closing');
+        }, 250);
         document.activeElement.blur();
     }
 
-    document.getElementById('ai-chat-input').addEventListener('focus', () => activateFocus(document.getElementById('ai-inline')));
+    document.getElementById('ai-chat-input').addEventListener('focus', activateFocus);
     document.getElementById('ai-chat-input').addEventListener('blur', () => {
         if (!focusOverlay.matches(':hover')) deactivateFocus();
     });
