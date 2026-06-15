@@ -2,11 +2,7 @@ export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).end();
 
     const { message, lang, history } = req.body;
-    const langInstruction = lang === 'sr'
-        ? 'Always respond in Serbian (Latin script).'
-        : lang === 'cs'
-        ? 'Always respond in Czech.'
-        : 'Always respond in English.';
+    const langInstruction = `Always respond in the same language the user is writing in — detect it automatically from their message. If they write in Serbian, respond in Serbian (Latin script only, never Cyrillic). If they write in Czech, respond in Czech. If they write in English, respond in English. The website is currently set to language "${lang}" — use this only as a fallback if the user's language is unclear.`;
 
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
