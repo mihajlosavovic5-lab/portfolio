@@ -433,7 +433,15 @@
 
     const aiInline = document.getElementById('ai-inline');
 
+    const aiPlaceholder = document.createElement('div');
+    aiInline.parentNode.insertBefore(aiPlaceholder, aiInline);
+    aiPlaceholder.style.display = 'none';
+
     function activateFocus() {
+        const h = aiInline.offsetHeight;
+        const mt = parseInt(getComputedStyle(aiInline).marginTop) || 0;
+        aiPlaceholder.style.height = (h + mt) + 'px';
+        aiPlaceholder.style.display = 'block';
         focusOverlay.classList.add('active');
         aiInline.classList.add('centered');
     }
@@ -443,6 +451,7 @@
         aiInline.style.opacity = '0';
         setTimeout(() => {
             aiInline.classList.remove('centered');
+            aiPlaceholder.style.display = 'none';
             aiInline.style.opacity = '';
         }, 80);
         document.activeElement.blur();
