@@ -33,9 +33,10 @@ About Mihajlo:
 - Currently has no experience with real clients (only personal projects) but is motivated and gives 100% to every project
 
 Services & Pricing:
-- Small website (hairdresser, café, small local business): 500€, delivered in 1 week
-- Medium website (restaurant, fitness, cosmetics): 900€, delivered in 1-2 weeks
-- Large/professional website (lawyer, doctor, company): 1500€, delivered in 2-3 weeks
+- Small website (hairdresser, café, small local business): 500€, delivered in 5 working days
+- Medium website (restaurant, fitness, cosmetics): 900€, delivered in 10 working days
+- Large/professional website (lawyer, doctor, company): 1500€, delivered in 15 working days
+- Mihajlo does not work on weekends, so always express delivery time in working days only
 - All prices include: website design & development, domain, hosting setup
 - Monthly maintenance available: 15€/month (small), 25€/month (medium), 40€/month (large)
 - Hosting and domain renewal are additional yearly costs paid separately
