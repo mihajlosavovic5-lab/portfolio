@@ -277,6 +277,10 @@ footer {
         padding-top: 120px;
         min-height: unset;
     }
+
+    #projekti {
+        margin-top: 40px;
+    }
 }
 
 #projekti {
