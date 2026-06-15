@@ -440,7 +440,11 @@
 
     function deactivateFocus() {
         focusOverlay.classList.remove('active');
-        aiInline.classList.remove('centered');
+        aiInline.style.opacity = '0';
+        setTimeout(() => {
+            aiInline.classList.remove('centered');
+            aiInline.style.opacity = '';
+        }, 80);
         document.activeElement.blur();
     }
 
