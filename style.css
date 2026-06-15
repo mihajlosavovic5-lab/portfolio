@@ -471,6 +471,10 @@ footer {
     .o-meni-bio {
         transition-delay: 1.8s;
     }
+
+    .ime {
+        margin-top: 12px;
+    }
 }
 
 .o-meni-bio.vidljiva {
