@@ -448,6 +448,7 @@ footer {
 
 .web-dev {
     margin-top: 30px;
+    min-height: 30px;
 }
 
 .o-meni-bio {
