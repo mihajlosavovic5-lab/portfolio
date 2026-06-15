@@ -447,13 +447,17 @@
     }
 
     function deactivateFocus() {
-        focusOverlay.classList.remove('active');
+        aiInline.style.transition = 'opacity 0.2s ease';
         aiInline.style.opacity = '0';
+        focusOverlay.style.transition = 'opacity 0.2s ease';
+        focusOverlay.classList.remove('active');
         setTimeout(() => {
             aiInline.classList.remove('centered');
             aiPlaceholder.style.display = 'none';
             aiInline.style.opacity = '';
-        }, 80);
+            aiInline.style.transition = '';
+            focusOverlay.style.transition = '';
+        }, 200);
         document.activeElement.blur();
     }
 
