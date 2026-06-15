@@ -155,7 +155,7 @@ nav a:nth-child(3) {
     left: 50%;
     width: min(520px, 90vw);
     z-index: 600;
-    animation: aiUnCenter 0.25s ease forwards;
+    animation: aiUnCenter 0.15s ease forwards;
 }
 
 @keyframes aiCenter {
