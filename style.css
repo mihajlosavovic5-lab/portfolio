@@ -134,8 +134,8 @@ nav a:nth-child(3) {
     max-width: 460px;
     opacity: 0;
     transform: translateY(20px);
-    animation: aiSlideIn 0.4s ease forwards;
-    animation-delay: 2s;
+    animation: aiSlideIn 0.3s ease forwards;
+    animation-delay: 0.8s;
     position: relative;
     transition: transform 0.3s ease;
 }
