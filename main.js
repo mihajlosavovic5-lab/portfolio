@@ -426,3 +426,65 @@
             setTimeout(() => this.classList.remove('tapnuto'), 450);
         });
     });
+
+    const aiToggle = document.getElementById('ai-chat-toggle');
+    const aiBox = document.getElementById('ai-chat-box');
+    const aiClose = document.getElementById('ai-chat-close');
+    const aiInput = document.getElementById('ai-chat-input');
+    const aiSend = document.getElementById('ai-chat-send');
+    const aiMessages = document.getElementById('ai-chat-messages');
+
+    aiToggle.addEventListener('click', () => {
+        aiBox.classList.toggle('open');
+        if (aiBox.classList.contains('open') && aiMessages.children.length === 0) {
+            addBotMessage('Hi! Ask me anything about Mihajlo — his skills, experience, availability, or anything else.');
+        }
+    });
+
+    aiClose.addEventListener('click', () => aiBox.classList.remove('open'));
+
+    function addUserMessage(text) {
+        const msg = document.createElement('div');
+        msg.className = 'ai-msg user';
+        msg.textContent = text;
+        aiMessages.appendChild(msg);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function addBotMessage(text) {
+        const msg = document.createElement('div');
+        msg.className = 'ai-msg bot';
+        msg.textContent = text;
+        aiMessages.appendChild(msg);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const text = aiInput.value.trim();
+        if (!text) return;
+        aiInput.value = '';
+        addUserMessage(text);
+
+        const typing = document.createElement('div');
+        typing.className = 'ai-typing';
+        typing.textContent = 'Typing...';
+        aiMessages.appendChild(typing);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text }),
+            });
+            const data = await res.json();
+            typing.remove();
+            addBotMessage(data.reply);
+        } catch {
+            typing.remove();
+            addBotMessage('Something went wrong. Please try again.');
+        }
+    }
+
+    aiSend.addEventListener('click', sendMessage);
+    aiInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
