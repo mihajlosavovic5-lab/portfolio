@@ -451,6 +451,7 @@
     const aiInput = document.getElementById('ai-chat-input');
     const aiSend = document.getElementById('ai-chat-send');
     const aiMessages = document.getElementById('ai-inline-messages');
+    const chatHistory = [];
 
     function addUserMessage(text) {
         const msg = document.createElement('div');
@@ -473,6 +474,7 @@
         if (!text) return;
         aiInput.value = '';
         addUserMessage(text);
+        chatHistory.push({ role: 'user', content: text });
 
         const typing = document.createElement('div');
         typing.className = 'ai-typing';
@@ -484,10 +486,11 @@
             const res = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: text, lang: currentLang }),
+                body: JSON.stringify({ message: text, lang: currentLang, history: chatHistory.slice(0, -1) }),
             });
             const data = await res.json();
             typing.remove();
+            chatHistory.push({ role: 'assistant', content: data.reply });
             addBotMessage(data.reply);
         } catch {
             typing.remove();

@@ -1,7 +1,7 @@
 export default async function handler(req, res) {
     if (req.method !== 'POST') return res.status(405).end();
 
-    const { message, lang } = req.body;
+    const { message, lang, history } = req.body;
     const langInstruction = lang === 'sr'
         ? 'Always respond in Serbian (Latin script).'
         : lang === 'cs'
@@ -49,6 +49,7 @@ Why choose Mihajlo: he is a perfectionist who won't finish a project until it's 
 If asked about something you don't know, say you're not sure and suggest contacting Mihajlo directly.
 ${langInstruction}`
                 },
+                ...(history || []),
                 { role: 'user', content: message }
             ],
             max_tokens: 300,
