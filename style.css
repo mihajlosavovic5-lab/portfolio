@@ -275,6 +275,7 @@ footer {
 @media (max-width: 768px) {
     #o-meni {
         padding-top: 120px;
+        min-height: unset;
     }
 }
 
