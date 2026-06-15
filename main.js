@@ -439,6 +439,8 @@
 
     const isMobile = () => window.innerWidth <= 768;
 
+    const backToTop = document.getElementById('back-to-top');
+
     function activateFocus() {
         if (isMobile()) return;
         const h = aiInline.offsetHeight;
@@ -447,6 +449,7 @@
         aiPlaceholder.style.display = 'block';
         focusOverlay.classList.add('active');
         aiInline.classList.add('centered');
+        backToTop.classList.remove('vidljivo');
     }
 
     function deactivateFocus() {
