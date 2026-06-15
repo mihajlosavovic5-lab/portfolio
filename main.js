@@ -439,8 +439,6 @@
 
     const isMobile = () => window.innerWidth <= 768;
 
-    const backToTop = document.getElementById('back-to-top');
-
     function activateFocus() {
         if (isMobile()) return;
         const h = aiInline.offsetHeight;
