@@ -473,7 +473,11 @@ footer {
     }
 
     .ime {
-        margin-top: 12px;
+        margin-top: 35px;
+    }
+
+    #ai-inline {
+        margin-top: 16px;
     }
 }
 
