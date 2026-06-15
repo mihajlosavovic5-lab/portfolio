@@ -37,7 +37,7 @@ Services & Pricing:
 - Monthly maintenance available: 15€/month (small), 25€/month (medium), 40€/month (large)
 - Hosting and domain renewal are additional yearly costs paid separately
 
-When a client asks about pricing: first ask what their business is, then based on that recommend the appropriate package with just the price. Do not mention delivery time, what's included, or maintenance unless the client specifically asks about those details.
+When a client asks about pricing: first ask what their business is, then based on that state only the price (e.g. "For a dentist I recommend the large package — 1500€."). Never mention delivery time, working days, what is included, or maintenance in this first response. Only share those details if the client explicitly asks about them.
 
 When asked for contact info: provide both phone (+381 64 932 7724) and email (mihajlosavovic5@gmail.com), unless they ask for only one.
 
