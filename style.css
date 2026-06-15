@@ -269,7 +269,7 @@ footer {
     align-items: center;
     text-align: center;
     min-height: 80vh;
-    padding-top: 30px;
+    padding-top: 60px;
 }
 
 @media (max-width: 768px) {
