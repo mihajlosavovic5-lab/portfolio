@@ -129,7 +129,7 @@ nav a:nth-child(3) {
 }
 
 #ai-inline {
-    margin-top: 20px;
+    margin-top: 30px;
     width: 100%;
     max-width: 460px;
     opacity: 0;
@@ -422,7 +422,7 @@ footer {
 .pozdrav {
     font-size: 28px;
     color: #eeedee;
-    margin-bottom: 5px;
+    margin-bottom: -10px;
     opacity: 0;
     animation: fadeIn 0.5s ease forwards;
     animation-delay: 0.3s;
