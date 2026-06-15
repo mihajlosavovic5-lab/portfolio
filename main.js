@@ -439,11 +439,8 @@
     }
 
     function deactivateFocus() {
-        aiInline.classList.add('closing');
-        setTimeout(() => {
-            focusOverlay.classList.remove('active');
-            aiInline.classList.remove('centered', 'closing');
-        }, 60);
+        focusOverlay.classList.remove('active');
+        aiInline.classList.remove('centered');
         document.activeElement.blur();
     }
 
