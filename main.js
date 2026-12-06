@@ -8,34 +8,33 @@
 
     const scrollEl = document.getElementById('scroll-container');
 
-    // Smooth, eased mouse-wheel scrolling (consistent across browsers/OS,
-    // since native wheel scroll on an overflow container can feel jumpy,
-    // especially in Firefox on Linux).
-    let targetScroll = scrollEl.scrollTop;
-    let wheelAnimating = false;
-
-    function animateWheelScroll() {
-        const current = scrollEl.scrollTop;
-        const diff = targetScroll - current;
-        if (Math.abs(diff) < 0.5) {
-            scrollEl.scrollTop = targetScroll;
-            wheelAnimating = false;
-            return;
-        }
-        scrollEl.scrollTop = current + diff * 0.15;
-        requestAnimationFrame(animateWheelScroll);
+    // Eased programmatic scroll (same cubic ease-in-out used for nav-link
+    // and back-to-top jumps as on the law-firm-demo site), applied to our
+    // custom #scroll-container instead of the window. Regular mouse-wheel
+    // scrolling is left untouched/native — that's what feels smooth and
+    // responsive, not a hijacked wheel handler.
+    function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
-    scrollEl.addEventListener('wheel', function (e) {
-        if (e.ctrlKey) return; // don't hijack pinch-zoom
-        e.preventDefault();
-        const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
-        targetScroll = Math.min(maxScroll, Math.max(0, targetScroll + e.deltaY));
-        if (!wheelAnimating) {
-            wheelAnimating = true;
-            requestAnimationFrame(animateWheelScroll);
+    function smoothScrollTo(targetY, duration) {
+        duration = duration || 1100;
+        const startY = scrollEl.scrollTop;
+        const diff = targetY - startY;
+        let start = null;
+        function step(timestamp) {
+            if (!start) start = timestamp;
+            const elapsed = timestamp - start;
+            const progress = Math.min(elapsed / duration, 1);
+            scrollEl.scrollTop = startY + diff * easeInOutCubic(progress);
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                scrollEl.scrollTop = targetY;
+            }
         }
-    }, { passive: false });
+        requestAnimationFrame(step);
+    }
 
     document.getElementById('posalji').addEventListener('click', function () {
         const ime = document.getElementById('ime-input').value;
@@ -70,8 +69,7 @@
             zatvoriMeni();
             const cilj = this.getAttribute('href').replace('#', '');
             const el = document.getElementById(cilj);
-            targetScroll = el.offsetTop - 20;
-            scrollEl.scrollTo({ top: targetScroll, behavior: 'smooth' });
+            smoothScrollTo(el.offsetTop - 20, 1100);
         });
     });
 
@@ -170,8 +168,7 @@
     backToTop.addEventListener('click', function () {
         scrollingToTop = true;
         backToTop.classList.remove('vidljivo');
-        targetScroll = 0;
-        scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+        smoothScrollTo(0, 1400);
     });
 
     function pokreniCountere() {
