@@ -8,6 +8,35 @@
 
     const scrollEl = document.getElementById('scroll-container');
 
+    // Smooth, eased mouse-wheel scrolling (consistent across browsers/OS,
+    // since native wheel scroll on an overflow container can feel jumpy,
+    // especially in Firefox on Linux).
+    let targetScroll = scrollEl.scrollTop;
+    let wheelAnimating = false;
+
+    function animateWheelScroll() {
+        const current = scrollEl.scrollTop;
+        const diff = targetScroll - current;
+        if (Math.abs(diff) < 0.5) {
+            scrollEl.scrollTop = targetScroll;
+            wheelAnimating = false;
+            return;
+        }
+        scrollEl.scrollTop = current + diff * 0.15;
+        requestAnimationFrame(animateWheelScroll);
+    }
+
+    scrollEl.addEventListener('wheel', function (e) {
+        if (e.ctrlKey) return; // don't hijack pinch-zoom
+        e.preventDefault();
+        const maxScroll = scrollEl.scrollHeight - scrollEl.clientHeight;
+        targetScroll = Math.min(maxScroll, Math.max(0, targetScroll + e.deltaY));
+        if (!wheelAnimating) {
+            wheelAnimating = true;
+            requestAnimationFrame(animateWheelScroll);
+        }
+    }, { passive: false });
+
     document.getElementById('posalji').addEventListener('click', function () {
         const ime = document.getElementById('ime-input').value;
         const email = document.getElementById('email-input').value;
@@ -41,7 +70,8 @@
             zatvoriMeni();
             const cilj = this.getAttribute('href').replace('#', '');
             const el = document.getElementById(cilj);
-            scrollEl.scrollTo({ top: el.offsetTop - 20, behavior: 'smooth' });
+            targetScroll = el.offsetTop - 20;
+            scrollEl.scrollTo({ top: targetScroll, behavior: 'smooth' });
         });
     });
 
@@ -140,6 +170,7 @@
     backToTop.addEventListener('click', function () {
         scrollingToTop = true;
         backToTop.classList.remove('vidljivo');
+        targetScroll = 0;
         scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -259,6 +290,10 @@
             counter_hours: 'Hours coding',
             card_title: 'Portfolio website',
             card_desc: 'Personal portfolio site built from scratch. Responsive design, animations, JavaScript interactivity.',
+            card2_title: 'Camilius — AI website builder',
+            card2_desc: 'AI-powered SaaS platform that generates a complete business website from a short description, with a built-in AI chat agent, appointment booking, custom domains and subscription billing.',
+            card3_title: 'Freelance client websites',
+            card3_desc: 'Websites delivered for real clients — a law firm and a physiotherapy practice — handling layout, content and deployment end-to-end.',
             view_project: 'View project',
             contact_title: 'Contact',
             contact_info: 'Information',
@@ -299,6 +334,10 @@
             counter_hours: 'Sati kodiranja',
             card_title: 'Portfolio sajt',
             card_desc: 'Lični portfolio sajt napravljen od nule. Responzivan dizajn, animacije, JavaScript interaktivnost.',
+            card2_title: 'Camilius — AI graditelj sajtova',
+            card2_desc: 'AI SaaS platforma koja generiše kompletan sajt za biznis na osnovu kratkog opisa, sa ugrađenim AI chat asistentom, zakazivanjem termina, custom domenima i pretplatama.',
+            card3_title: 'Sajtovi za klijente (freelance)',
+            card3_desc: 'Sajtovi napravljeni za stvarne klijente — advokatsku kancelariju i fizioterapijsku ordinaciju — od dizajna i sadržaja do postavljanja na mrežu.',
             view_project: 'Pogledaj projekat',
             contact_title: 'Kontakt',
             contact_info: 'Informacije',
@@ -338,6 +377,10 @@
             counter_hours: 'Hodin kódování',
             card_title: 'Portfolio web',
             card_desc: 'Osobní portfolio stránka vytvořená od nuly. Responzivní design, animace, interaktivita v JavaScriptu.',
+            card2_title: 'Camilius — AI tvorba webů',
+            card2_desc: 'AI SaaS platforma, která vygeneruje kompletní web pro firmu na základě krátkého popisu, s vestavěným AI chat asistentem, rezervacemi termínů, vlastními doménami a předplatným.',
+            card3_title: 'Weby pro klienty (freelance)',
+            card3_desc: 'Weby vytvořené pro reálné klienty — advokátní kancelář a fyzioterapeutickou ordinaci — od návrhu a obsahu až po nasazení.',
             view_project: 'Zobrazit projekt',
             contact_title: 'Kontakt',
             contact_info: 'Informace',
